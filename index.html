@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz 1er aniversario!</title>
+  <link rel="icon" type="image/png" href="favicon.jpeg">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #faf7f2, #f1e7d8);
+      font-family: 'Playfair Display', serif;
+      color: #3b2f2f;
+      overflow-x: hidden;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    /* ---------- PORTADA ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url("nosotros.jpeg") center/cover no-repeat;
+      position: relative;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    /* Overlay elegante */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .hero h1,
+    .hero p,
+    .hero button {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      color: #d4a373;
+      margin-bottom: 20px;
+      animation: fadeDown 2s ease forwards;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .hero p {
+      font-size: 18px;
+      letter-spacing: 1px;
+      opacity: 0;
+      color: white;
+      animation: fadeUp 2s ease forwards;
+      animation-delay: 0.8s;
+    }
+
+    .hero button {
+      margin-top: 50px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(45deg, #d4a373, #b68b4c);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      opacity: 0;
+      animation: fadeUp 2s ease forwards;
+      animation-delay: 1.5s;
+    }
+
+    .hero button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ---------- TEXTO DISTANCIA ---------- */
+    .distance p {
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    /* ---------- TARJETAS ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: #fffdf9;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(212,163,115,0.25), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-top: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card span {
+      font-size: 32px;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- CARTAS / REGALOS ---------- */
+    .letter {
+      display: none;
+      background: #fffdf9;
+      padding: 45px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      text-align: left;
+      line-height: 1.9;
+      margin-top: 45px;
+      animation: fadeUp 1s ease forwards;
+      border: 1px solid rgba(182,139,76,0.15);
+    }
+
+    .letter strong {
+  font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #d4a373;
+      margin-bottom: 20px;
+}
+
+    /* ---------- PROMESA ABAJO ---------- */
+    .promise {
+      font-size: 22px;
+      line-height: 1.8;
+      font-style: italic;
+      color: #3b2f2f;
+    }
+
+    /* ---------- CONTADOR ---------- */
+    .counter {
+      font-size: 26px;
+      letter-spacing: 2px;
+      margin-top: 20px;
+      color: #b68b4c;
+      font-weight: 600;
+    }
+
+    .footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(182, 139, 76, 0.25);
+  font-size: 16px;
+  line-height: 1.8;
+  color: #3b2f2f;
+  backdrop-filter: blur(6px);
+}
+
+.footer span {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  color: #b68b4c;
+}
+
+    /* ---------- ANIMACIONES ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 48px; }
+      .distance p { font-size: 18px; }
+      .letter { padding: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="Elvis Presley - Can't Help Falling In Love (Official Audio).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <h1>¡Feliz 1er aniversario!</h1>
+    <p>Hillary · 13 de febrero</p>
+    <button onclick="scrollToContent()">Para ti, mi princesa</button>
+  </section>
+
+  <!-- DISTANCIA -->
+  <section class="distance" id="content">
+    <p>
+      No siempre estamos en el mismo lugar.<br>
+      A veces nos separan kilómetros, horarios y vuelos.<br><br>
+      Pero incluso a la distancia,<br>
+      nuestro amor siempre encuentra la forma de estar presente.
+    </p>
+  </section>
+
+  <!-- REGALOS -->
+  <section>
+    <h2>Esto es para ti:</h2>
+
+    <div class="cards">
+      <div class="card" onclick="openGift('letterGift')">
+        <span>💌</span><h3>Carta</h3>
+      </div>
+
+      <div class="card" onclick="openGift('promiseGift')">
+        <span>🌻</span><h3>Promesa</h3>
+      </div>
+
+      <div class="card" onclick="openGift('timeGift')">
+        <span>⏳</span><h3>Nuestro tiempo</h3>
+      </div>
+
+      <div class="card" onclick="openGift('songGift')">
+        <span>🎶</span><h3>Nuestra canción</h3>
+      </div>
+
+      <div class="card" onclick="openGift('morningGift')">
+        <span>🌙</span><h3>Buenos días / Buenas noches</h3>
+      </div>
+
+      <div class="card" onclick="openGift('faceGift')">
+        <span>😊</span><h3>Tu carita</h3>
+      </div>
+
+      <div class="card" onclick="openGift('knowGift')">
+        <span>☕</span><h3>Yo sí te conozco</h3>
+      </div>
+    </div>
+
+    <!-- CARTA -->
+    <div class="letter" id="letterGift">
+      <p>
+        Mi princesa…<br><br>
+
+        La distancia nos ha enseñado paciencia,  
+        nos ha enseñado a esperar,  
+        pero sobre todo… nos ha enseñado cuánto nos amamos.<br><br>
+
+        Le doy gracias a Dios por estar presente en nuestras vidas,  
+        y por seguir iluminándonos el camino… hasta el final.<br><br>
+
+        Eres mi cielo, preciosa mía,  
+        mi lugar seguro incluso cuando estamos lejos.<br><br>
+
+        <strong>Feliz primer aniversario mi amor.</strong><br><br>
+
+        Con todo mi corazón,<br>
+        <strong>-De yo para ti❤️</strong>
+      </p>
+    </div>
+
+    <!-- PROMESA -->
+    <div class="letter" id="promiseGift">
+      <p>
+        Hillary…<br><br>
+
+        Hoy quiero prometerte algo simple, pero real.  
+        Algo que ya habíamos dicho… pero que nunca me cansaré de repetir:<br><br>
+
+        <strong>Estar siempre juntos.</strong><br><br>
+
+        Aunque estemos lejos,  
+        aunque haya días difíciles,  
+        aunque a veces solo podamos vernos en vacaciones…<br><br>
+
+        mi amor por ti no cambia.<br><br>
+
+        Porque tú eres mi princesa…  
+        y yo siempre voy a elegirte.<br><br>
+
+        Yo te amé,  
+        te amo,  
+        y te voy a amar siempre, preciosa mía.
+      </p>
+    </div>
+
+    <!-- TIEMPO -->
+    <div class="letter" id="timeGift">
+      <p>
+        Nuestro amor no se mide en kilómetros…<br>
+        se mide en paciencia, en esfuerzo y en ganas.<br><br>
+
+        Cada llamada,  
+        cada mensaje,  
+        cada “te extraño”,  
+        cada “te amo”…<br><br>
+
+        todo eso también cuenta como amor real.<br><br>
+
+        Y aunque estemos lejos,  
+        nuestro tiempo juntos sigue creciendo…  
+        y seguirá creciendo.
+      </p>
+    </div>
+
+    <!-- CANCIÓN -->
+    <div class="letter" id="songGift">
+      <p>
+        Esta canción me recuerda a ti…<br><br>
+
+        Porque hay algo en tu amor que me calma,  
+        que me hace sentir en casa,  
+        y que me hace pensar que no importa la distancia…<br><br>
+
+        <em>
+          Hay cosas que están destinadas a ser…  
+          y la mía es seguir enamorándome de ti una y otra vez.
+        </em><br><br>
+
+        <strong>Can’t Help Falling in Love</strong> — Elvis Presley
+      </p>
+    </div>
+
+    <!-- BUENOS DÍAS / BUENAS NOCHES -->
+    <div class="letter" id="morningGift">
+      <p>
+        Buenos días… y buenas noches, mi cielo.<br><br>
+
+        Despierto y ya estás en mi mente.<br>
+        Duermo y sigues siendo mi último pensamiento.<br><br>
+
+        Sin tu “buenos días” mi día no empieza bien,  
+        porque tu mensaje acomoda mi corazón.<br><br>
+
+        Y si no te deseo “buenas noches”, siento que algo me falta…  
+        porque no descanso tranquilo si no te recuerdo que te amo antes de cerrar los ojos.<br><br>
+
+        <strong>
+          Mi reina eres mi primer pensamiento al amanecer  
+          y mi paz antes de dormir.
+        </strong>
+      </p>
+    </div>
+
+    <!-- TU CARITA -->
+    <div class="letter" id="faceGift">
+      <p>
+        Tu carita…<br><br>
+
+        Tu sonrisa me desarma por completo.<br><br>
+
+        Tus risas (la maliciosa, la sarcástica, la feliz)  
+        todas me encantan… todas me enamoran.<br><br>
+
+        Tus expresiones, la forma en que abres los ojos, tus reacciones…  
+        tu cara es mi paisaje favorito.<br><br>
+
+        No me gusta verte triste, porque si tú te apagas, algo en mí también se apaga.<br><br>
+
+        No me gusta verte enojada, porque entonces me pierdo en mis pensamientos  
+        buscando mil maneras de hacerte sentir mejor.<br><br>
+
+        Y cuando estás feliz… cuando sonríes de verdad…  
+        siento que mis ojos están viendo el mundo entero frente a mí.<br><br>
+
+        <strong>Si tengo que decirlo simple: tu carita es mi debilidad.</strong>
+      </p>
+    </div>
+
+    <!-- YO SÍ TE CONOZCO -->
+    <div class="letter" id="knowGift">
+      <p>
+        Crees que no conozco sobre usted, linda?<br><br>
+
+        Por lo que he recopilado de usted y de su famoso  
+        <em>“no dar información sobre mí porque después me regala cosas”</em>…  
+        déjeme decirle algo, señorita misteriosa:<br><br>
+
+        <strong>yo sí pongo atención.</strong><br><br>
+
+        Sé que el café frío que te gusta es dulce, con vainilla, un toque de canela y mucho hielo.  
+        Y si hablamos de vicios… el café no se queda atrás.<br><br>
+
+        Sé que te gustan los helados de dulce y chocolate.  
+        Y si es Yogen, lo prefieres con frutos del bosque, caramelo y piña…  
+        porque tú no eliges cualquier combinación… tú eliges lo especial, como tú.<br><br>
+
+        Te gustan las empanadas sencillas y clásicas,  
+        pero tus favoritas siempre serán las de pizza, jamón y queso… o incluso las de res.<br><br>
+
+        Te encanta la pasta blanca con lo que sea:  
+        chuletas, pollo, bacon, salchichas, chorizo o hasta longaniza…  
+        y me imagino que a ese tipo de cenas no le dejas a nadie.<br><br>
+
+        Te vuelve loca una lasaña bien cremosa, el pastelón de plátano maduro…  
+        y esa mesa soñada llena de todo lo que amas:  
+        camarones con tostones, hamburguesas enormes con papas, puré con mucho queso, pechurinas,  
+        un pescadito con limón…<br><br>
+
+        Y si es contigo… cualquier mesa se convierte en banquete.<br><br>
+
+        Tus antojos son un encanto para mí…  
+        aunque preferiría que no aparezcan a altas horas de la noche.<br><br>
+
+        Gomitas ácidas —porque aunque eres dulce, tienes ese toque que sorprende—  
+        los chocolates… y sobre todo… no se pueden olvidar los Takeritos.<br><br>
+
+        Ay, los Takeritos de esa viciosa hermosa…<br><br>
+
+        Pero, sabes que?<br><br>
+
+        Más que todo eso, lo que realmente me encanta…  
+        es verte disfrutar lo que amas.<br><br>
+
+        Verte feliz comiendo lo que te gusta, cantando tus canciones, tomando tu café…  
+        eso, preciosa mía… es lo que más me enamora.<br><br>
+
+        <strong>
+          Porque conocerte en cada detalle  
+          es uno de mis privilegios favoritos!
+        </strong>
+      </p>
+    </div>
+
+  </section>
+
+  <!-- PROMESA FINAL -->
+  <section>
+    <p class="promise">
+      Mi promesa:<br>
+      Estar siempre juntos.<br>
+      En la distancia y en cada reencuentro.
+    </p>
+  </section>
+
+  <!-- CONTADOR -->
+  <section>
+    <h2>Nuestro tiempo juntos</h2>
+    <div class="counter" id="counter"></div>
+  </section>
+
+  <footer class="footer">
+  <p>
+    Hecho con amor, paciencia y un corazón lleno de ti. <br>
+    <span>— Para mi princesa Hillary❤️</span> 
+    Desde el 13 de febrero del 2025 · Para siempre
+  </p>
+</footer>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    music.volume = 0.4;
+
+    function scrollToContent() {
+      document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+
+      if (music.paused) {
+        music.play().catch(() => {
+          console.log("El navegador bloqueó autoplay hasta interacción.");
+        });
+      }
+    }
+
+    function openGift(giftId) {
+      const gifts = document.querySelectorAll('.letter');
+      gifts.forEach(gift => gift.style.display = 'none');
+
+      const selectedGift = document.getElementById(giftId);
+      selectedGift.style.display = 'block';
+
+      selectedGift.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // CONTADOR
+    const startDate = new Date('2025-02-13');
+    const counter = document.getElementById('counter');
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      counter.innerText = `${days} días juntos`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000 * 60 * 60);
+  </script>
+
+</body>
+</html>
